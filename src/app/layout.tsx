@@ -1,28 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource-variable/inter/index.css";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: {
-    default: "AI Ops Automation",
-    template: "%s · AI Ops Automation",
-  },
-  description: "Operational document processing with an auditable decision trail.",
+  title: { default: "AI Ops · Central de operações", template: "%s · AI Ops" },
+  description: "Aplicações, agentes, automações e migrações em um único espaço de trabalho.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="pt-BR">
       <body>{children}</body>
     </html>
   );

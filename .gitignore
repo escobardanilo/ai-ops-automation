@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Local Next.js coding-agent instructions
 /AGENTS.md
+
+# Private workspace and migration exports
+/.data/
+/migration-export/
+*.sqlite*
+/CLAUDE.md

@@ -30,6 +30,7 @@ export function AppShell({ children, servicesConfigured }: { children: React.Rea
           <button className="sidebar-close" type="button" aria-label="Close navigation" onClick={() => setOpen(false)}><Icon name="close" /></button>
         </div>
         <nav aria-label="Primary navigation" className="sidebar-nav">
+          <Link className="nav-link" href="/">← Central de operações</Link>
           {navigation.map((item) => {
             const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
             return (

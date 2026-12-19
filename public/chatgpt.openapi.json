@@ -1,0 +1,429 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Ops · Construtor",
+    "version": "1.0.0",
+    "description": "Projetar, criar e estender aplicações declarativas. Sem acesso aos registros."
+  },
+  "servers": [
+    {
+      "url": "https://ops.example.com"
+    }
+  ],
+  "security": [
+    {
+      "builder": []
+    }
+  ],
+  "paths": {
+    "/api/v1/apps": {
+      "get": {
+        "operationId": "listarAplicacoes",
+        "summary": "Listar nomes, áreas e IDs da central",
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "area": {
+                        "type": "string",
+                        "enum": [
+                          "CRM",
+                          "Energia",
+                          "Telecomunicações",
+                          "Seguros",
+                          "Contact center",
+                          "Documentos",
+                          "Operações",
+                          "Financeiro",
+                          "Outros"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Estrutura inválida"
+          },
+          "401": {
+            "description": "Credencial inválida"
+          },
+          "422": {
+            "description": "Nome em uso ou limite excedido"
+          }
+        }
+      },
+      "post": {
+        "operationId": "criarAplicacao",
+        "summary": "Criar uma aplicação revisada pelo usuário",
+        "x-openai-isConsequential": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Blueprint"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Estrutura inválida"
+          },
+          "401": {
+            "description": "Credencial inválida"
+          },
+          "422": {
+            "description": "Nome em uso ou limite excedido"
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{id}": {
+      "get": {
+        "operationId": "consultarEstrutura",
+        "summary": "Consultar campos e etapas sem dados de clientes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Estrutura inválida"
+          },
+          "401": {
+            "description": "Credencial inválida"
+          },
+          "422": {
+            "description": "Nome em uso ou limite excedido"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "ampliarAplicacao",
+        "summary": "Alterar nome ou descrição ou anexar apenas novos campos opcionais ou etapas",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-openai-isConsequential": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Extension"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Estrutura inválida"
+          },
+          "401": {
+            "description": "Credencial inválida"
+          },
+          "422": {
+            "description": "Nome em uso ou limite excedido"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "builder": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Blueprint": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "area",
+          "description",
+          "fields",
+          "stages"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "CRM",
+              "Energia",
+              "Telecomunicações",
+              "Seguros",
+              "Contact center",
+              "Documentos",
+              "Operações",
+              "Financeiro",
+              "Outros"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 350
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "type",
+                "required"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "texto",
+                    "número",
+                    "data",
+                    "email"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "minItems": 2,
+            "maxItems": 10,
+            "uniqueItems": true
+          }
+        }
+      },
+      "Application": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "area",
+          "description",
+          "fields",
+          "stages"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "CRM",
+              "Energia",
+              "Telecomunicações",
+              "Seguros",
+              "Contact center",
+              "Documentos",
+              "Operações",
+              "Financeiro",
+              "Outros"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 350
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "type",
+                "required"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "texto",
+                    "número",
+                    "data",
+                    "email"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "minItems": 2,
+            "maxItems": 10,
+            "uniqueItems": true
+          }
+        }
+      },
+      "Extension": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 350
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 19,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "type",
+                "required"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "texto",
+                    "número",
+                    "data",
+                    "email"
+                  ]
+                },
+                "required": {
+                  "type": "boolean",
+                  "enum": [
+                    false
+                  ]
+                }
+              }
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

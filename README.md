@@ -1,5 +1,19 @@
 # AI Ops Automation
 
+## Central de operações
+
+A central em `/` cria aplicações empresariais com formulários, etapas, registros, regras e agentes. Inclui modelos para CRM, energia, telecomunicações, seguros, atendimento, documentos, operações e finanças. A V1 de processamento de documentos continua em `/dashboard`.
+
+- [Instalar, testar e operar a central](docs/central.md)
+- [Criar aplicações no seu ChatGPT](public/chatgpt.md) e [baixar o contrato para Ações](public/chatgpt.openapi.json)
+- [Preparar uma migração do Lovable](docs/lovable.md)
+
+Com Node.js 24, execute `npm ci` e `npm run dev`. Abra [a central](http://localhost:3000). Sem chaves, use apenas dados fictícios da demonstração local. Para persistência em servidor próprio, configure `OPS_ADMIN_KEY` e use o volume SQLite. A conexão direta de um GPT requer uma chave separada e uma instalação acessível por HTTPS.
+
+O catálogo de migração acompanha trabalho confirmado pela equipe. Projetos existentes precisam ser exportados, verificados e implantados individualmente. A execução de IA via Groq e a V1 exigem as respectivas credenciais. A instalação é um piloto de um único espaço de trabalho com administração compartilhada.
+
+## Document processing V1
+
 AI Ops Automation is an auditable document-processing platform for finance and operations teams. It turns text-based invoices and business emails into structured workflows by combining AI interpretation with deterministic business rules, persistent audit records, and a review-oriented interface.
 
 **Live demo:** [ai-ops-automation.vercel.app](https://ai-ops-automation.vercel.app)
@@ -106,7 +120,7 @@ This repository is a production-deployed V1 and a portfolio demonstration, not a
 - PDFs must contain selectable text. OCR for scanned or image-only documents is not included.
 - Email content is pasted into the application; there is no mailbox integration yet.
 - Supplier verification is currently managed directly in Supabase.
-- Authentication, organizations, role-based access, and configurable approval policies are not yet implemented.
+- V1 routes share the optional central administrator login. Individual accounts, organizations, role-based access and configurable approval policies are still pending.
 - AI extraction can be imperfect, so operational review remains part of the design.
 
 ## Application routes
@@ -119,7 +133,7 @@ This repository is a production-deployed V1 and a portfolio demonstration, not a
 
 ## Local development
 
-Requirements: Node.js 22.3 or newer and a Supabase project.
+Requirements for V1 on this branch include Node.js 24, Groq and a Supabase project. Configure OPS_ADMIN_KEY before using real data.
 
 1. Install dependencies:
 
@@ -149,7 +163,7 @@ Requirements: Node.js 22.3 or newer and a Supabase project.
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000). The root route redirects to `/dashboard`.
+5. Open [the V1 dashboard](http://localhost:3000/dashboard). The new central workspace is at `/`.
 
 ## Project structure
 
@@ -184,7 +198,7 @@ npm run build
 - Configurable approval thresholds and workflow policies
 - Supplier verification management in the application
 - Background queues, retries, and richer observability
-- Automated tests and continuous integration
+- Expand integration tests for V1 document ingestion
 - Human approval actions and downstream accounting integrations
 
 ## Live demo

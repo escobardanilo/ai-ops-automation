@@ -1,3 +1,5 @@
+import { canUseDocuments } from "@/lib/ops/document-access";
+import { protectedMode, sameOrigin } from "@/lib/ops/auth";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -9,6 +11,9 @@ import { sourceTypeSchema } from "@/lib/validation/workflow";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  if (!(await canUseDocuments()) || (protectedMode() && !sameOrigin(request))) {
+    return NextResponse.json({ok:false, error:"Acesso negado."}, {status:403});
+  }
   let formData: FormData;
 
   try {
