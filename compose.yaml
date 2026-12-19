@@ -1,0 +1,19 @@
+services:
+  central:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      OPS_ADMIN_KEY: ${OPS_ADMIN_KEY:?Configure OPS_ADMIN_KEY}
+      OPS_CHATGPT_KEY: ${OPS_CHATGPT_KEY:-}
+      OPS_INGEST_KEY: ${OPS_INGEST_KEY:-}
+      OPS_INPUT_EUR_M: ${OPS_INPUT_EUR_M:-}
+      OPS_OUTPUT_EUR_M: ${OPS_OUTPUT_EUR_M:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+    volumes:
+      - ops-data:/data
+volumes:
+  ops-data:

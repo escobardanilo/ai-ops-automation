@@ -1,0 +1,33 @@
+{
+  "name": "Propostas de energia solar",
+  "area": "Energia",
+  "description": "Acompanhe o consumo e as propostas de instalação até a assinatura.",
+  "fields": [
+    {
+      "label": "Cliente",
+      "type": "texto",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": false
+    },
+    {
+      "label": "Consumo",
+      "type": "número",
+      "required": true
+    },
+    {
+      "label": "Data da visita",
+      "type": "data",
+      "required": false
+    }
+  ],
+  "stages": [
+    "Triagem",
+    "Visita técnica",
+    "Proposta",
+    "Contrato"
+  ]
+}

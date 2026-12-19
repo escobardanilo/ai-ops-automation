@@ -1,4 +1,5 @@
 import "server-only";
+import { requireDocumentAccess } from "@/lib/ops/document-access";
 
 import { getSupabase, assertDatabaseResult } from "@/lib/database/supabase";
 import type { Database, Json } from "@/lib/database/types";
@@ -201,6 +202,7 @@ export function getBusinessChecks(
 const workflowSelect = "*, suppliers(id, name, verified, created_at)";
 
 export async function listWorkflows(filters: WorkflowFilters = {}) {
+  await requireDocumentAccess();
   let query = getSupabase()
     .from("workflows")
     .select(workflowSelect)
@@ -224,6 +226,7 @@ export async function listWorkflows(filters: WorkflowFilters = {}) {
 }
 
 export async function getWorkflowDetail(id: string): Promise<WorkflowDetail | null> {
+  await requireDocumentAccess();
   const database = getSupabase();
   const [workflowResult, eventsResult] = await Promise.all([
     database.from("workflows").select(workflowSelect).eq("id", id).maybeSingle(),
@@ -244,6 +247,7 @@ export async function getWorkflowDetail(id: string): Promise<WorkflowDetail | nu
 }
 
 export async function getDashboardData() {
+  await requireDocumentAccess();
   const database = getSupabase();
   const [totalResult, autoResult, reviewResult, blockedResult, recentResult] =
     await Promise.all([
@@ -270,6 +274,7 @@ export async function getDashboardData() {
 }
 
 export async function listSuppliers() {
+  await requireDocumentAccess();
   const database = getSupabase();
   const [supplierResult, workflowResult] = await Promise.all([
     database.from("suppliers").select("*").order("name", { ascending: true }),
